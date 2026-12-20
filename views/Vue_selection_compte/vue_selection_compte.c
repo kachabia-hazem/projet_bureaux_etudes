@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "vue_selection_compte.h"
+#include "../../services/moteur_motus/moteur_motus.h"
 
-// Couleurs ANSI
 #define CYAN   "\033[1;36m"
 #define JAUNE  "\033[1;33m"
 #define VERT   "\033[1;32m"
@@ -10,30 +10,26 @@
 
 int afficher_vue_selection_compte(Compte comptes[], int nb_comptes) {
     int choix = 0;
-    int i = 0;
+    for (int i = 0; i < 20; i++) printf("\n");
 
-    for (i = 0; i < 30; i++) {
-        printf("\n");
-    }
-
-    // En-tête
     printf(CYAN "==============================================\n" RESET);
     printf(CYAN "              CHOIX DU COMPTE                 \n" RESET);
     printf(CYAN "==============================================\n\n" RESET);
 
-    // Liste des comptes existants
-    for( i = 0; i < nb_comptes; i++) {
-        printf(JAUNE " %d. " RESET "%s\n", i + 1, comptes[i].pseudo);
+    for (int i = 0; i < nb_comptes; i++) {
+        printf(JAUNE " %d. " RESET "%s (Record: %d)\n", i + 1, comptes[i].pseudo, comptes[i].meilleur_score);
     }
 
-    // Options
     printf("\n" VERT " %d. " RESET "Creer un nouveau compte\n", nb_comptes + 1);
-    printf(VERT " %d. " RESET "Connectez vous en tant qu'invite\n", nb_comptes + 2);
+    printf(VERT " %d. " RESET "Connexion en tant qu'invite\n", nb_comptes + 2);
     printf("\n" ROUGE " 0. " RESET "Quitter\n\n");
-
     printf(CYAN "==============================================\n" RESET);
     printf("Veuillez entrer votre choix : ");
-    scanf("%d", &choix);
 
+    if (scanf("%d", &choix) != 1) {
+        nettoyer_buffer_stdin();
+        return -1;
+    }
+    nettoyer_buffer_stdin();
     return choix;
 }

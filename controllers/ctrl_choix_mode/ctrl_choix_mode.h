@@ -3,6 +3,6 @@
 
 #include "../../models/compte.h"
 
-void ctrl_lancer_choix_mode(Compte *actif);
+void ctrl_lancer_choix_mode(Compte *actif, Compte comptes[], int nb_comptes);
 
-#endif /* CTRL_CHOIX_MODE_H */
+#endif
